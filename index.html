@@ -243,7 +243,6 @@ h2.in::after{width:64px}
           <div><h4>Why</h4><p>Many Indian snakes look alike. Misidentification leads to harmless snakes being killed and to slow decisions after a bite. The app puts a quick, image-based identifier in anyone's hands.</p></div>
           <div><h4>Data and preprocessing</h4><p>A curated image dataset of about 250 to 350 photos per class, built from public sources (Kaggle Giant Snake Data, MIT licensed). Resizing, normalization, flipping, rotation and zoom, plus CutMix augmentation and SMOTE to balance classes.</p></div>
           <div><h4>Approach</h4><ul><li>Transfer learning on a ResNet50 backbone, then fine-tuning with regularization.</li><li>Inference served from Hugging Face, so the model can be updated without an app release.</li><li>Kotlin app with camera and gallery input, in English, Tamil, Telugu and Hindi.</li></ul></div>
-          <p class="note">Being extended into a research paper: architecture comparison and evaluation are in progress.</p>
           <div class="row"><a class="btn p" href="https://github.com/GowriSankhar04/Indian-Snake-species-classification" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.gs.slitherin" target="_blank" rel="noopener">Google Play</a></div>
         </div>
       </details>
