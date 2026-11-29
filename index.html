@@ -122,6 +122,45 @@ details.proj{padding:0}
 .mail:hover{border-color:var(--teal);background:var(--teal-dim);opacity:1}
 #contact .btns{justify-content:center}
 footer{border-top:1px solid var(--border);padding:1.5rem clamp(1.5rem,5vw,4rem);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font:400 .76rem var(--m);color:var(--muted)}
+/* smooth details + extra motion */
+.det{animation:none;overflow:hidden}
+.proj[open] .det>*{animation:itemIn .6s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i,0)*70ms + .12s)}
+@keyframes itemIn{from{opacity:0;transform:translateY(14px)}}
+.hint::after{content:"";display:inline-block;width:7px;height:7px;border-right:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(45deg) translateY(-2px);margin-left:.7rem;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.proj[open] .hint::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.ico{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.proj summary:hover .ico{transform:scale(1.1) rotate(-6deg)}
+section:not(#hero){position:relative;overflow:hidden}
+.wrap{position:relative;z-index:1}
+#about::before,#skills::before,#contact::before{content:"";position:absolute;width:440px;height:440px;border-radius:50%;filter:blur(40px);pointer-events:none;animation:float 11s ease-in-out infinite}
+#about::before{left:-150px;top:-60px;background:radial-gradient(circle,#00d4b124,transparent 65%)}
+#skills::before{right:-150px;bottom:-90px;background:radial-gradient(circle,#7c3aed30,transparent 65%);animation-duration:13s}
+#contact::before{left:50%;top:5%;width:620px;height:620px;margin-left:-310px;background:radial-gradient(circle,#7c3aed2c,transparent 65%)}
+h2::after{content:"";display:block;height:3px;width:0;margin-top:.9rem;border-radius:3px;background:linear-gradient(90deg,var(--teal),var(--violet));transition:width 1s cubic-bezier(.16,1,.3,1) .35s}
+h2.in::after{width:64px}
+#contact h2::after{margin-inline:auto}
+.label::before{content:"";display:inline-block;width:0;height:1px;background:var(--teal);vertical-align:middle;transition:width .8s cubic-bezier(.16,1,.3,1) .2s,margin .8s .2s}
+.label.in::before{width:28px;margin-right:.75rem}
+.rv.in .pills span,.rv.in .tag{animation:pop .55s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(var(--i,0)*45ms + .25s)}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+.stats .card{animation:bob 6s ease-in-out infinite}
+.stats .card:nth-child(even){animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.job::before{animation:pulse 2.4s infinite}
+.cert.hot::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#f0b94d2b,transparent);transform:skewX(-20deg);animation:sheen 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{left:-60%}100%{left:140%}}
+.new{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 12px #f0b94d99}}
+.mail{border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(100deg,var(--teal),var(--violet),var(--teal)) border-box;background-size:auto,300% auto;animation:shift 6s ease-in-out infinite}
+.mail:hover{background:var(--teal-dim);border-color:var(--teal)}
+.links a:not(.cta){background:linear-gradient(var(--teal),var(--teal)) 0 100%/0 2px no-repeat;padding-bottom:4px;transition:color var(--t),background-size .35s}
+.links a.act:not(.cta),.links a:not(.cta):hover{background-size:100% 2px}
+.links a.act{color:var(--teal)}
+.marq{overflow:hidden;border-block:1px solid var(--border);padding:1rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:1rem;width:max-content;animation:marq 38s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes marq{to{transform:translateX(-50%)}}
+.track span{font:400 .8rem var(--m);padding:.35rem .95rem;border:1px solid var(--faint);border-radius:20px;color:var(--muted);white-space:nowrap}
 @media(max-width:768px){
 .links{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:1.2rem;background:var(--bg);border-bottom:1px solid var(--border);padding:0 1.5rem;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s,opacity .25s,padding .35s}
 .links.open{max-height:420px;opacity:1;padding:1.5rem}
@@ -164,6 +203,8 @@ footer{border-top:1px solid var(--border);padding:1.5rem clamp(1.5rem,5vw,4rem);
   </div>
   <div class="scroll" aria-hidden="true"></div>
 </section>
+
+<div class="marq" aria-hidden="true"><div class="track"><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>Keras</span><span>scikit-learn</span><span>MONAI</span><span>Pandas</span><span>NumPy</span><span>Librosa</span><span>SQL</span><span>Flask</span><span>Hugging Face</span><span>Kotlin</span><span>Android Studio</span></div></div>
 
 <section id="about" class="alt">
   <div class="wrap">
@@ -380,6 +421,36 @@ document.querySelectorAll('.rv').forEach(x => io.observe(x));
 document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
   const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX-r.left+'px'); c.style.setProperty('--my', e.clientY-r.top+'px');
 }));
+
+// smooth open and close for project details
+document.querySelectorAll('details.proj').forEach(d => {
+  const s = d.querySelector('summary'), c = d.querySelector('.det');
+  c.querySelectorAll(':scope > *').forEach((x, i) => x.style.setProperty('--i', i));
+  let a = null;
+  s.addEventListener('click', e => {
+    e.preventDefault();
+    if (RM) { d.open = !d.open; return; }
+    if (a) return;
+    if (!d.open) {
+      d.open = true;
+      const cs = getComputedStyle(c), h = c.offsetHeight, pt = cs.paddingTop, pb = cs.paddingBottom;
+      a = c.animate([{height:'0px', paddingTop:'0px', paddingBottom:'0px', opacity:0}, {height:h+'px', paddingTop:pt, paddingBottom:pb, opacity:1}], {duration:600, easing:'cubic-bezier(.16,1,.3,1)'});
+      a.onfinish = a.oncancel = () => { a = null; };
+    } else {
+      const cs = getComputedStyle(c), h = c.offsetHeight, pt = cs.paddingTop, pb = cs.paddingBottom;
+      a = c.animate([{height:h+'px', paddingTop:pt, paddingBottom:pb, opacity:1}, {height:'0px', paddingTop:'0px', paddingBottom:'0px', opacity:0}], {duration:420, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
+      a.onfinish = () => { d.open = false; a.cancel(); a = null; };
+    }
+  });
+});
+
+// marquee loop, stagger indexes, active nav link
+const track = document.querySelector('.track'); track.innerHTML += track.innerHTML;
+document.querySelectorAll('.pills span, .tag').forEach(x => x.style.setProperty('--i', [...x.parentElement.children].indexOf(x)));
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.querySelectorAll('a').forEach(a => a.classList.toggle('act', a.getAttribute('href') === '#' + e.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(x => spy.observe(x));
 </script>
 </body>
 </html>
